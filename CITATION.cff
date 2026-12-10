@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code or material, please cite it as below."
+title: "A Remote Sensing Analysis of the Influence of Land Use Types on the Water Cycle in Semiarid Tunisia"
+authors:
+  - family-names: Franklin
+    given-names: Amelie
+    affiliation: Technical University of Munich
+license: MIT
+keywords:
+  - remote sensing
+  - drought
+  - vegetation indices
+  - land use
+  - water cycle
+  - semiarid
+  - Tunisia
+  - Sentinel-2
+  - SPEI
+preferred-citation:
+  type: thesis
+  thesis-type: "Master's thesis"
+  title: "A Remote Sensing Analysis of the Influence of Land Use Types on the Water Cycle in Semiarid Tunisia"
+  authors:
+    - family-names: Franklin
+      given-names: Amelie
+  institution:
+    name: Technical University of Munich
+  year: 2026

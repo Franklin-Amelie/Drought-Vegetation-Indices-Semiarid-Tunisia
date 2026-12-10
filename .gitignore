@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+# R
+.Rhistory
+.RData
+.Rproj.user/
+# System
+.DS_Store
+Thumbs.db
+# Large raw satellite data (not stored in Git)
+*.tif
+*.tiff
+*.hdf
+*.nc

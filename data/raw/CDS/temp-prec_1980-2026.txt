@@ -1,0 +1,37 @@
+The raw data on hourly precipitation and temperature and precipitation is too big to be uploaded. 
+The data from "ERA5 Land hourly time-series data from 1950 to present" dataset can be downloaded from the Climate Data Store.
+Find the request receipt below: 
+
+{
+  "request-id": "ea798dd3-4cc2-4f52-a354-37fcef123010",
+  "collection-id": "reanalysis-era5-land-timeseries",
+  "request": {
+    "date": [
+      "1980-01-01/2026-12-04"
+    ],
+    "location": {
+      "latitude": 36.2,
+      "longitude": 9.2
+    },
+    "variable": [
+      "2m_temperature",
+      "total_precipitation"
+    ],
+    "data_format": "csv"
+  },
+  "status": "successful",
+  "created-at": "2026-12-10T17:44:46.611155",
+  "started-at": "2026-12-10T17:45:01.094107",
+  "finished-at": "2026-12-10T17:45:12.974185",
+  "updated-at": "2026-12-10T17:45:12.974185",
+  "origin": "ui",
+  "collection-url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries",
+  "user-support-url": "https://support.ecmwf.int",
+  "licence": [
+    "CC-BY licence (version 1)",
+    "Terms of use of the Copernicus Climate Data Store (version 13)",
+    "Data protection and privacy statement (version 24)"
+  ],
+  "filename": "s3://cci2-prod-cache-1/2026-12-10/440ce49d354e7d2bca64ae374992c97e.zip",
+  "download-size": 5239103
+}

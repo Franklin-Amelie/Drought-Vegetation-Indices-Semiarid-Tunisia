@@ -1,6 +1,7 @@
 print('Verfügbare Bänder:', ee.ImageCollection('ECMWF/ERA5_LAND/MONTHLY_AGGR').first().bandNames());
 
 // ============================================================
+// Link to GEE Script: https://code.earthengine.google.com/4810f58c4361dba833a19237652612f6?hl=de
 // Penman-Monteith PET in Google Earth Engine
 // Punkt: 36.2°N, 9.2°O – Siliana, Tunesien
 // Zeitraum: Januar 1980 – April 2026

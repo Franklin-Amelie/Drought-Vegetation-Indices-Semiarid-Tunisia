@@ -1,26 +1,20 @@
-# Quality analysis; can we work with the data?
-# Raw data from GEE, then filter out cloudy days
-# 14.04.2017 - 30.03.2026 = 3273 days
+# raw data from GEE --> filter out clouds
+# 01.04.2017 - 30.11.2026 = 3531 days
 getwd()
 library(lubridate); library(tidyverse); library(dplyr); library(tidyr)
 
-plots <- read.table("Data/VI-plots.csv", header =T, sep = ",", dec =".")
-# plots: Drei Arten der Wolkenmasierung: 1) csplus 2) s2cp 3) scl
-# Drei Rohwert-Spalten (cloud_mean_*, jeweils 0–1):  Anteil wolkiger Pixel im Plot laut jeweiliger Methode. Damit kannst du in R mit dplyr eigene Schwellenwerte testen, ohne neu exportieren zu müssen:
-# Majority-Vote-Flag (cloud_flag_majority): Schlägt an, wenn ≥2 von 3 Methoden den Plot als wolkig einordnen. Das ist konservativer als OR (weniger Datenverlust) und strenger als AND. Guter Startpunkt für die Analyse.
+plots <- read.table("data/raw/GEE/VI-plots.csv", header =T, sep = ",", dec =".")
+# Three kinds of cloud masking: 1) csplus 2) s2cp 3) scl
+# Majority-Vote-Flag (cloud_flag_majority) set to 1 if ≥2 of 3 methods categorise plot as cloudy.  
 
+# ------------------ Comparison of cloudmasking methods ---------------
 
-# ------------------ compare diff. types of cloud classification ---------------
+nrow(plots[plots$cloud_flag_csplus==1, ])/nrow(plots) # according to cloudscore plus: 31% cloudy
+nrow(plots[plots$cloud_flag_s2cp==1, ])/nrow(plots)  # according to scp: 31,2% cloudy
+nrow(plots[plots$cloud_flag_scl==1, ])/nrow(plots) # according to scl: 34% cloudyt
+nrow(plots[plots$cloud_flag_majority==1, ])/nrow(plots) # majority flag bei 32,5 %
 
-nrow(plots[plots$cloud_flag_csplus==1, ])/nrow(plots) # laut cloudscore plus 31,5% bewölkt
-nrow(plots[plots$cloud_flag_s2cp==1, ])/nrow(plots) # laut s2cp plus 33,7% bewölkt
-nrow(plots[plots$cloud_flag_scl==1, ])/nrow(plots) # laut scl plus 34,3% bewölkt
-nrow(plots[plots$cloud_flag_majority==1, ])/nrow(plots) # majority flag bei 33,7 %
-# noch ergänzen: Diskrepanz; wie oft schlägt s2cp an und csplus nicht?
-# eigenen Algorithmus? nach Rot-Werten gehen? 
-
-
-# ----- CLOUDLESS: new dataframe without clouds -----
+# ----- CLOUDLESS: new df without clouds -----
 
 cloudless <- plots %>% filter(cloud_flag_majority == 0)
 # --- Radikales cloudless ---- wenn einer der drei Wolkenmaskierungen anschlägt, raus
@@ -33,8 +27,7 @@ cloudless$date <- as.POSIXct(cloudless$date,  format = "%Y-%m-%d", tz = "UTC"); 
 cloudless$plot_id <- as.factor(cloudless$plot_id); cloudless$LULC1 <- as.factor(cloudless$LULC1); cloudless$LULC2 <- as.factor(cloudless$LULC2);
 str(cloudless); summary(cloudless)
 cloudless <- cloudless[,-c(15:21)]
-write.csv(cloudless, "R Dataframes/cloudless.csv", row.names =T)
-?write.csv
+write.csv(cloudless, "data/temp/cloudless.csv", row.names =T)
 
 # How many observations per LULC2 per month? (avoid single observation bias)
 
@@ -47,8 +40,7 @@ obs_count <- cloudless %>%
 
 
 
-# --------- Wolken betrachten in Rohdaten ----------------
-# Bewölkung nach Monat? Saisonales Muster?
+# --------- Examine cloud patterns and trends: saisonal pattern? ----------------
 
 
 cloud_seasonal <- plots %>%
@@ -59,8 +51,7 @@ cloud_seasonal <- plots %>%
     rate_csplus   = mean(cloud_flag_csplus == 1,          na.rm = TRUE),
     rate_scl      = mean(cloud_flag_scl == 1,             na.rm = TRUE),
     rate_majority = mean(cloud_flag_majority == 1,  na.rm = TRUE),
-    n             = n()
-  )
+    n             = n())
 
 
 cloud_seasonal %>%
@@ -75,20 +66,15 @@ cloud_seasonal %>%
                "rate_csplus"   = "#2a9d8f",
                "rate_scl"      = "#8ecae6",
                "rate_majority" = "#264653"),
-    name = "Methode"
+    name = "Method"
   ) +
   labs(
-    title = "Saisonales Bewölkungsmuster (alle Plots, 2015–2024)",
-    x = "Monat", y = "Anteil geflaggter Szenen"
+    title = "Seasonal Cloud Cover (AOI): 2017-2026",
+    x = "Month", y = "Share of cloud-flagged scenes"
   ) +
   theme_bw()
 
 
-# 2. Fehlende Werte nach Jahr (gibt es besonders schlechte Jahre?)
-wolken_nach_jahr <- plots %>%
-  mutate(year = year(date)) %>%
-  group_by(year) %>%
-  summarise(pct_cloudy = round(100 * mean(cloud_flag_majority == 1), 1))
-
+# ----------------------------------------------------------------------------
 
 
